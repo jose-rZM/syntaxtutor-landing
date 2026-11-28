@@ -32,7 +32,8 @@ export function sanitize(name, props = {}) {
     if (!Number.isSafeInteger(result.wrong_answers) || result.wrong_answers < 0) return null;
     result.wrong_answers = Math.min(result.wrong_answers, 999);
   }
-  const enums = {os:['windows','macos','linux'], detected_os:['windows','macos','linux','mobile','unknown'],
+  // 'macos_intel' = SyntaxTutor 1.0.4 for Intel Macs, kept apart from 2.0 'macos'.
+  const enums = {os:['windows','macos','linux','macos_intel'], detected_os:['windows','macos','linux','mobile','unknown'],
     location:['downloads','header','hero','docs'], doc:['manual_es','manual_en','dev_docs']};
   for (const [key, allowed] of Object.entries(enums)) {
     if (Object.hasOwn(result,key) && !allowed.includes(result[key])) return null;

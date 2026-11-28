@@ -67,5 +67,8 @@ assert.deepEqual(sanitize('section_viewed',{section:'fit',private_response:'sens
 assert.deepEqual(sanitize('download_shortcut_clicked',{location:'hero'}), {location:'hero'});
 assert.equal(sanitize('download_shortcut_clicked',{location:'unknown'}),null);
 assert.equal(sanitize('demo_completed',{wrong_answers:'bad'}),null);
+assert.deepEqual(sanitize('download_clicked',{os:'macos_intel',detected_os:'macos',location:'downloads'}),
+  {os:'macos_intel',detected_os:'macos',location:'downloads'});
+assert.equal(sanitize('download_clicked',{os:'macos_ppc',detected_os:'macos',location:'downloads'}),null);
 assert.deepEqual(sanitize('demo_completed',{wrong_answers:4,typed:'secret'}),{wrong_answers:4});
 console.log('ok - section visibility and property whitelist (once, dwell, hidden tabs, sanitization)');
