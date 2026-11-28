@@ -1,6 +1,9 @@
-import { DOWNLOADS, VERSION } from './config.js';
+import { DOWNLOADS, LEGACY_MAC_INTEL, VERSION } from './config.js';
 import { initAnalytics, track } from './analytics.js';
 import { createTutor } from './demo-tutor.js';
+import { setupNav } from './nav.js';
+import { setupViewer } from './viewer.js';
+import { setupCopyButtons } from './copy.js';
 
 // ---------------------------------------------------------------- OS hint
 // Only used to highlight a download and show a note. All three downloads are
@@ -24,8 +27,9 @@ const OS_NOTES = {
     'ordenadores con Windows, macOS o Linux. Desde aquí puedes probar la ' +
     'demostración o consultar el manual.',
   macos:
-    'En Mac solo funciona con Apple Silicon. Para comprobarlo, abre el menú ' +
-    'Apple › Acerca de este Mac: junto a «Chip» debe aparecer Apple M1 o posterior.',
+    '¿Qué Mac tienes? Abre el menú Apple → Acerca de este Mac. Si aparece un ' +
+    'chip M1 o posterior, utiliza SyntaxTutor 2.0.0. Si aparece Intel, consulta ' +
+    'la alternativa 1.0.4 en la tarjeta de macOS.',
 };
 
 function setupDownloads() {
@@ -36,6 +40,8 @@ function setupDownloads() {
     const link = document.querySelector(`[data-dl="${key}"]`);
     if (link) link.href = d.url;
   }
+  const legacy = document.querySelector('[data-dl-legacy]');
+  if (legacy) legacy.href = LEGACY_MAC_INTEL.url;
   document.querySelectorAll('[data-version]').forEach((el) => {
     el.textContent = VERSION;
   });
@@ -179,5 +185,8 @@ function setupDemo() {
 }
 
 initAnalytics();
+setupNav();
 setupDownloads();
 setupDemo();
+setupViewer();
+setupCopyButtons();

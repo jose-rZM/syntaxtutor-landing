@@ -16,11 +16,10 @@ npm run build      # dist/index.html y dist/privacidad.html
 npm run preview    # http://localhost:4173
 ```
 
-`npm run check` cubre la máquina de estados de la demo, las URLs de descarga, las secciones y el comportamiento de la instrumentación. Ejecutar también una prueba manual en navegador.
+`npm run check` cubre la máquina de estados de la demo, las URLs de descarga, las secciones y el comportamiento de la instrumentación. Ejecutar también una prueba manual en navegador:
 
-## Motivación
-
-Esta página viene motivada por la asignatura de Experiencia de Usuario (UX), para estudiar mejoras en la experiencia de descarga y acceso a la aplicación, así como el estudio del embudo que puede generarse y por el que pasan los usuarios.
+- Menú móvil (por debajo de 720 px): se abre con «Menú», se cierra con Escape (el foco vuelve al botón), al elegir una sección o al pulsar fuera.
+- Visor de capturas: cualquier captura se abre con clic, toque o Intro; «Tamaño real» permite desplazarse por la imagen; Escape, «Cerrar» o un clic fuera lo cierran y el foco vuelve a la captura.
 
 ## Analítica
 

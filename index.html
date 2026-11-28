@@ -24,13 +24,20 @@
       <a class="brand" href="#" aria-label="SyntaxTutor, inicio de la página">
         <img src="/src/img/syntaxtutor-lockup-dark-text.svg" alt="" width="176" height="42">
       </a>
-      <nav aria-label="Secciones">
-        <ul class="nav-list">
+      <nav class="site-nav" aria-label="Secciones" data-nav>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-sections" data-nav-toggle hidden>
+          <span class="nav-toggle-icon" aria-hidden="true"></span>Menú
+        </button>
+        <ul class="nav-list" id="nav-sections">
           <li><a href="#como-funciona">Cómo funciona</a></li>
           <li><a href="#demo">Demostración</a></li>
           <li><a href="#documentacion">Documentación</a></li>
-          <li><a class="nav-download" href="#descargar" data-track="download_shortcut_clicked" data-location="header">Descargar</a></li>
+          <!-- Discreet entry point for developers and bug reports; on wide
+               screens only the icon shows, in the mobile menu also the text. -->
+          <li class="nav-github"><a href="https://github.com/jose-rZM/SyntaxTutor" data-track="github_clicked" data-location="header"
+              title="Código fuente e incidencias en GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="nav-github-label">Código en GitHub</span></a></li>
         </ul>
+        <a class="nav-download" href="#descargar" data-track="download_shortcut_clicked" data-location="header"><span class="label-wide">Ver descargas y requisitos</span><span class="label-narrow">Descargar</span></a>
       </nav>
     </div>
   </header>
@@ -43,20 +50,19 @@
           <p class="eyebrow">Tutor de análisis sintáctico</p>
           <h1 id="hero-title">Practica LL(1) y SLR(1) paso a paso</h1>
           <p class="lede">
-            SyntaxTutor es una aplicación de escritorio que te plantea la
-            construcción de un analizador sintáctico pregunta a pregunta:
-            conjuntos primero y siguiente, símbolos directores, estados LR(0)
-            y tabla de análisis. Corrige cada respuesta y, si fallas, divide
-            el problema en preguntas más pequeñas.
+            Resuelve ejercicios de análisis sintáctico con tus propias
+            gramáticas. Esta aplicación de escritorio comprueba cada respuesta
+            y, cuando te equivocas, divide el problema en preguntas más
+            pequeñas para ayudarte a razonar la solución.
           </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#descargar" data-track="download_shortcut_clicked" data-location="hero">Descargar</a>
-            <a class="btn btn-secondary" href="#demo">Probar la demostración</a>
+            <a class="btn btn-primary" href="#descargar" data-track="download_shortcut_clicked" data-location="hero">Ver descargas y requisitos</a>
+            <a class="btn btn-secondary" href="#demo">Probar dos preguntas aquí</a>
           </div>
           <ul class="facts" aria-label="Datos básicos">
             <li>Windows, macOS y Linux</li>
             <li>Gratuita y de código abierto (GPLv3)</li>
-            <li>Sin registro ni conexión</li>
+            <li>Funciona sin Internet</li>
           </ul>
         </div>
         <figure class="hero-shot shot">
@@ -78,7 +84,7 @@
         <h2 id="fit-title">¿Te sirve?</h2>
         <div class="fit-grid">
           <div>
-            <h3 class="fit-yes">Te puede servir si…</h3>
+            <h3 class="fit-yes">Te puede servir si...</h3>
             <ul class="check-list">
               <li>estudias Compiladores o Procesadores de Lenguajes y quieres
                 practicar LL(1) o SLR(1) con corrección inmediata;</li>
@@ -89,22 +95,15 @@
             </ul>
           </div>
           <div>
-            <h3 class="fit-no">No te servirá si…</h3>
+            <h3 class="fit-no">No te servirá si...</h3>
             <ul class="cross-list">
               <li>buscas otros métodos, como LR(1) o LALR(1), o un generador de
                 analizadores para un proyecto;</li>
-              <li>quieres que te calcule la tabla directamente: es un tutor, no
-                una calculadora;</li>
-              <li>usas un móvil, una tableta o un Mac con procesador Intel: solo
-                hay versión de escritorio y, en Mac, para Apple Silicon.</li>
+              <li>quieres que te calcule la tabla directamente como una calculadora;</li>
+              <li>quieres utilizarlo en móvil o tablet.</li>
             </ul>
           </div>
         </div>
-        <p class="aside-note">
-          <strong>Si das clase:</strong> funciona sin conexión, admite las
-          gramáticas que escribas y el modo examen genera un informe en PDF con
-          la nota y la revisión de cada respuesta.
-        </p>
       </div>
     </section>
 
@@ -150,8 +149,8 @@
             Es una <strong>demostración simplificada</strong>, no la
             aplicación. Reproduce dos preguntas de un ejercicio LL(1) con una
             gramática fija; las preguntas, las respuestas correctas y los
-            mensajes son los de SyntaxTutor&nbsp;2.0. Se completa en uno o dos
-            minutos y no guarda nada.
+            mensajes son los de SyntaxTutor&nbsp;2.0.0. Se completa en uno o dos
+            minutos.
           </p>
           <p>
             Si no sabes la respuesta, escribe cualquier cosa: verás qué hace el
@@ -163,7 +162,7 @@
           <div class="demo-bar">
             <span class="demo-counter" aria-label="Respuestas correctas"><span aria-hidden="true">✔</span> <span data-right>0</span></span>
             <span class="demo-counter demo-counter-wrong" aria-label="Respuestas incorrectas"><span aria-hidden="true">✘</span> <span data-wrong>0</span></span>
-            <span class="demo-label">Demostración · Tutor LL(1)</span>
+            <span class="demo-label">Demostración del tutor LL(1)</span>
           </div>
           <div class="demo-body">
             <div class="demo-chat">
@@ -214,6 +213,8 @@
               srcset="/src/img/grammar-editor-720.webp 720w, /src/img/grammar-editor-1200.webp 1200w"
               sizes="(min-width: 960px) 50vw, 100vw" width="1200" height="937" loading="lazy"
               alt="Editor de gramáticas con una gramática LL(1) válida. A la derecha, el axioma, los no terminales, los terminales y el número de reglas.">
+            <figcaption>Una gramática escrita a mano: el editor confirma que es
+              LL(1) y anuncia la regla inicial que añadirá.</figcaption>
           </figure>
           <div>
             <h3>Tus propias gramáticas</h3>
@@ -224,11 +225,32 @@
           </div>
         </div>
         <div class="feature">
+          <figure class="shot shot-tall">
+            <img src="/src/img/cab-tree-720.webp"
+              srcset="/src/img/cab-tree-720.webp 720w, /src/img/cab-tree-1200.webp 1200w"
+              sizes="(min-width: 480px) 440px, 100vw" width="1200" height="1273" loading="lazy"
+              alt="Árbol de derivación de CAB(E $). Desde E → T E' y T → F T' se llega a CAB(F T' E' $), que se divide en F → ( E ) y F → id; las dos hojas añaden «(» e «id» al conjunto.">
+            <figcaption>El árbol de CAB(E $) con la gramática de expresiones de la
+              demostración: cada rama de F termina en un terminal del
+              conjunto.</figcaption>
+          </figure>
+          <div>
+            <h3>Cuando fallas, ves el porqué</h3>
+            <p>Si te equivocas con un conjunto cabecera (CAB), el tutor explica
+              cómo se calcula y abre una ventana con su árbol de derivación, en
+              el que cada rama lleva a uno de los terminales del conjunto.
+              Después te lo vuelve a preguntar para que lo escribas tú.</p>
+          </div>
+        </div>
+        <div class="feature">
           <figure class="shot">
             <img src="/src/img/slr-automaton-720.webp"
               srcset="/src/img/slr-automaton-720.webp 720w, /src/img/slr-automaton-1200.webp 1200w"
               sizes="(min-width: 960px) 50vw, 100vw" width="1200" height="854" loading="lazy"
               alt="Autómata LR(0) con el estado inicial y sus transiciones, dibujado en una ventana aparte.">
+            <figcaption>El autómata a mitad de construcción: solo aparecen los
+              estados ya calculados, y el borde turquesa marca el estado en el
+              que trabajas.</figcaption>
           </figure>
           <div>
             <h3>El autómata LR(0), a medida que lo construyes</h3>
@@ -243,6 +265,9 @@
               srcset="/src/img/ll-table-retry-640.webp 640w, /src/img/ll-table-retry-958.webp 958w"
               sizes="(min-width: 960px) 40vw, 100vw" width="958" height="736" loading="lazy"
               alt="Tabla LL(1) tras un envío con una celda incorrecta, marcada en rojo.">
+            <figcaption>La tabla LL(1) tras enviarla con un error: la celda
+              incorrecta queda en rojo y el botón «Modo guiado» ofrece
+              recorrerla.</figcaption>
           </figure>
           <div>
             <h3>Tablas con corrección y modo guiado</h3>
@@ -257,6 +282,8 @@
               srcset="/src/img/exam-report-720.webp 720w, /src/img/exam-report-1200.webp 1200w"
               sizes="(min-width: 960px) 45vw, 100vw" width="1200" height="1000" loading="lazy"
               alt="Informe del modo examen con la nota, el número de aciertos y la revisión de cada pregunta.">
+            <figcaption>El informe de un examen LL(1): la nota y, en cada
+              pregunta, tu respuesta junto a la correcta.</figcaption>
           </figure>
           <div>
             <h3>Modo examen</h3>
@@ -279,8 +306,18 @@
     <section id="descargar" class="section downloads" aria-labelledby="dl-title">
       <div class="wrap">
         <h2 id="dl-title">Descargar SyntaxTutor <span data-version>2.0.0</span></h2>
+        <p class="dl-release">Versión <span data-version>2.0.0</span> · publicada el
+          <time datetime="2026-10-04">4 de octubre de 2026</time> ·
+          <a href="https://github.com/jose-rZM/SyntaxTutor/releases/tag/v2.0.0">Novedades de esta versión</a></p>
         <p class="section-lead">No necesita instalador ni conexión a Internet:
           descargas un archivo, lo abres y empiezas.</p>
+        <div class="notice" role="note">
+          <p><strong>Aviso al abrirla por primera vez.</strong> Las versiones de
+            Windows y macOS no están firmadas digitalmente, porque la firma
+            requiere un certificado de pago. Por eso el sistema puede mostrar
+            una advertencia. Ábrelas solo si las has descargado desde esta página
+            o desde el repositorio oficial.</p>
+        </div>
         <p class="os-note" data-os-note hidden></p>
 
         <ul class="dl-list">
@@ -299,6 +336,19 @@
                 demás archivos junto al ejecutable. Si aparece el aviso de
                 SmartScreen, pulsa <em>Más información</em> y
                 <em>Ejecutar de todas formas</em>.</p>
+              <p class="dl-help">¿Sigue sin abrirse? <a href="https://github.com/jose-rZM/SyntaxTutor/issues/new?body=**Sistema%3A**%20(por%20ejemplo%20Windows%2011%2C%20macOS%2015%2C%20Ubuntu%2024.04)%0A**Versi%C3%B3n%20de%20SyntaxTutor%3A**%202.0.0%0A**Qu%C3%A9%20ocurre%20y%20qu%C3%A9%20mensaje%20aparece%3A**%0A%0A%0A(Si%20puedes%2C%20adjunta%20una%20captura%20de%20pantalla.)%0A">Cuéntanos
+                qué mensaje te aparece en GitHub</a> (necesitas una cuenta gratuita).</p>
+            </details>
+            <details class="dl-verify">
+              <summary>Verificar la descarga</summary>
+              <p>Si quieres asegurarte de que el archivo llegó completo y sin
+                cambios, compara su huella SHA-256 con esta:</p>
+              <p class="hash-row"><span class="hash-label">SHA-256:</span> <code class="hash" data-hash="windows">4dc013b45f553ac4b44bdb0a7d8701ba01f244963766f76f4faa11a903e767db</code>
+                <button type="button" class="btn-copy" data-copy="windows" aria-label="Copiar el SHA-256 de Windows" hidden>Copiar</button></p>
+              <p>Compruébalo en el Símbolo del sistema o en PowerShell, desde la carpeta de la descarga:</p>
+              <pre><code>certutil -hashfile SyntaxTutor-2.0.0-windows-x64.zip SHA256</code></pre>
+              <p>El resultado debe coincidir con este código y con el que muestra
+                la <a href="https://github.com/jose-rZM/SyntaxTutor/releases/tag/v2.0.0">release en GitHub</a>.</p>
             </details>
           </li>
           <li class="dl-item" data-os="macos">
@@ -306,8 +356,7 @@
               <h3>macOS</h3>
               <span class="dl-tag" hidden>Tu sistema</span>
             </div>
-            <p class="dl-req">Mac con Apple Silicon (M1 o posterior).
-              No hay versión para Mac con Intel.</p>
+            <p class="dl-req">Mac con Apple Silicon (M1 o posterior)</p>
             <a class="btn btn-download" data-dl="macos" data-track="download_clicked" data-os-target="macos"
               href="https://github.com/jose-rZM/SyntaxTutor/releases/download/v2.0.0/SyntaxTutor-2.0.0-macos-arm64.zip">
               Descargar .zip <span class="dl-size">(32 MB)</span></a>
@@ -318,6 +367,36 @@
                 <em>Abrir</em>. Si macOS la sigue bloqueando, ve a
                 <em>Ajustes del Sistema > Privacidad y seguridad</em> y pulsa
                 <em>Abrir igualmente</em>.</p>
+              <p class="dl-help">¿Sigue sin abrirse? <a href="https://github.com/jose-rZM/SyntaxTutor/issues/new?body=**Sistema%3A**%20(por%20ejemplo%20Windows%2011%2C%20macOS%2015%2C%20Ubuntu%2024.04)%0A**Versi%C3%B3n%20de%20SyntaxTutor%3A**%202.0.0%0A**Qu%C3%A9%20ocurre%20y%20qu%C3%A9%20mensaje%20aparece%3A**%0A%0A%0A(Si%20puedes%2C%20adjunta%20una%20captura%20de%20pantalla.)%0A">Cuéntanos
+                qué mensaje te aparece en GitHub</a> (necesitas una cuenta gratuita).</p>
+            </details>
+            <details class="dl-verify">
+              <summary>Verificar la descarga</summary>
+              <p>Si quieres asegurarte de que el archivo llegó completo y sin
+                cambios, compara su huella SHA-256 con esta:</p>
+              <p class="hash-row"><span class="hash-label">SHA-256:</span> <code class="hash" data-hash="macos">3528af8f4b0ddeff7b2b38ea0b33c3942f6c820791c94eb307091648507f775b</code>
+                <button type="button" class="btn-copy" data-copy="macos" aria-label="Copiar el SHA-256 de macOS" hidden>Copiar</button></p>
+              <p>Compruébalo en Terminal, desde la carpeta de la descarga:</p>
+              <pre><code>shasum -a 256 SyntaxTutor-2.0.0-macos-arm64.zip</code></pre>
+              <p>El resultado debe coincidir con este código y con el que muestra
+                la <a href="https://github.com/jose-rZM/SyntaxTutor/releases/tag/v2.0.0">release en GitHub</a>.</p>
+            </details>
+            <!-- Collapsed like «Cómo abrirlo» so the macOS card keeps the same
+                 weight as the others; the OS note points Intel users here. -->
+            <details class="dl-alt">
+              <summary>¿Tienes un Mac con Intel?</summary>
+              <p>Puedes utilizar SyntaxTutor 1.0.4, una versión anterior con los
+                tutores LL(1) y SLR(1). No incluye gramáticas propias, modo examen
+                ni algunas funciones de SyntaxTutor 2.0.</p>
+              <p>Compilada para Intel (x86_64) con GitHub Actions sobre macOS 15
+                Sequoia.</p>
+              <p><a data-dl-legacy data-track="download_clicked" data-os-target="macos_intel"
+                href="https://github.com/jose-rZM/SyntaxTutor/releases/download/v1.0.4/SyntaxTutor-macos-intel.zip">Descargar
+                SyntaxTutor 1.0.4 para Mac Intel</a> <span class="dl-size">· ZIP, 38 MB</span></p>
+              <p class="hash-row"><span class="hash-label">SHA-256:</span> <code class="hash" data-hash="macos_intel">7851180ea642ced184e35c654e04539da31cb5dd5d96e16cca4e0cb91e909ff8</code>
+                <button type="button" class="btn-copy" data-copy="macos_intel" aria-label="Copiar el SHA-256 de SyntaxTutor 1.0.4 para Mac Intel" hidden>Copiar</button></p>
+              <p>Compruébalo con <code>shasum -a 256 SyntaxTutor-macos-intel.zip</code>;
+                también aparece en la <a href="https://github.com/jose-rZM/SyntaxTutor/releases/tag/v1.0.4">release 1.0.4</a>.</p>
             </details>
           </li>
           <li class="dl-item" data-os="linux">
@@ -335,17 +414,23 @@
               <pre><code>chmod +x SyntaxTutor-2.0.0-x86_64.AppImage
 ./SyntaxTutor-2.0.0-x86_64.AppImage</code></pre>
               <p>Funciona en X11 y, en escritorios Wayland, mediante XWayland.</p>
+              <p class="dl-help">¿Sigue sin abrirse? <a href="https://github.com/jose-rZM/SyntaxTutor/issues/new?body=**Sistema%3A**%20(por%20ejemplo%20Windows%2011%2C%20macOS%2015%2C%20Ubuntu%2024.04)%0A**Versi%C3%B3n%20de%20SyntaxTutor%3A**%202.0.0%0A**Qu%C3%A9%20ocurre%20y%20qu%C3%A9%20mensaje%20aparece%3A**%0A%0A%0A(Si%20puedes%2C%20adjunta%20una%20captura%20de%20pantalla.)%0A">Cuéntanos
+                qué mensaje te aparece en GitHub</a> (necesitas una cuenta gratuita).</p>
+            </details>
+            <details class="dl-verify">
+              <summary>Verificar la descarga</summary>
+              <p>Si quieres asegurarte de que el archivo llegó completo y sin
+                cambios, compara su huella SHA-256 con esta:</p>
+              <p class="hash-row"><span class="hash-label">SHA-256:</span> <code class="hash" data-hash="linux">23fe8f690c8c3e73de935641dc5b878c222b85803e7f806d005a4e060533cd7c</code>
+                <button type="button" class="btn-copy" data-copy="linux" aria-label="Copiar el SHA-256 de Linux" hidden>Copiar</button></p>
+              <p>Compruébalo en una terminal, desde la carpeta de la descarga:</p>
+              <pre><code>sha256sum SyntaxTutor-2.0.0-x86_64.AppImage</code></pre>
+              <p>El resultado debe coincidir con este código y con el que muestra
+                la <a href="https://github.com/jose-rZM/SyntaxTutor/releases/tag/v2.0.0">release en GitHub</a>.</p>
             </details>
           </li>
         </ul>
 
-        <div class="notice" role="note">
-          <p><strong>Aviso al abrirla por primera vez.</strong> Las versiones de
-            Windows y macOS no están firmadas digitalmente, porque la firma
-            requiere un certificado de pago. Por eso el sistema puede mostrar
-            una advertencia. Ábrelas solo si las has descargado desde esta página
-            o desde el repositorio oficial.</p>
-        </div>
         <p class="dl-more">Versiones anteriores y notas de cada versión:
           <a href="https://github.com/jose-rZM/SyntaxTutor/releases/latest" data-track="github_clicked" data-location="downloads">releases en GitHub</a>.</p>
       </div>
@@ -395,13 +480,28 @@
             cada error, pero no es un curso.</p>
         </details>
         <details>
-          <summary>¿Recoge algún dato?</summary>
-          <p>No. La aplicación funciona sin conexión y guarda tus puntos,
-            el idioma y la última gramática solo en tu ordenador.</p>
+          <summary>¿SyntaxTutor envía mis ejercicios o respuestas?</summary>
+          <p>No. La aplicación de escritorio funciona sin conexión: tus
+            ejercicios y respuestas no salen de tu ordenador, y los puntos, el
+            idioma y la última gramática se guardan solo en él.</p>
+          <p>Esta página web es distinta: registra estadísticas de uso con
+            Umami Cloud, como las secciones que se ven, si se usa la
+            demostración o los clics en las descargas. No registra lo que
+            escribes en la demostración. Los detalles, y cómo desactivar la
+            medición, están en la <a href="privacidad.html">página de
+            privacidad</a>.</p>
+        </details>
+        <details>
+          <summary>Algo no funciona. ¿Dónde lo cuento?</summary>
+          <p>Mira primero si ya está en los <a href="https://github.com/jose-rZM/SyntaxTutor/issues?q=is%3Aissue">problemas
+            conocidos</a>. Si no está, <a href="https://github.com/jose-rZM/SyntaxTutor/issues/new?body=**Sistema%3A**%20(por%20ejemplo%20Windows%2011%2C%20macOS%2015%2C%20Ubuntu%2024.04)%0A**Versi%C3%B3n%20de%20SyntaxTutor%3A**%202.0.0%0A**Qu%C3%A9%20ocurre%20y%20qu%C3%A9%20mensaje%20aparece%3A**%0A%0A%0A(Si%20puedes%2C%20adjunta%20una%20captura%20de%20pantalla.)%0A">cuéntalo en
+            GitHub</a> indicando tu sistema, la versión y el mensaje que ves.
+            Una captura ayuda mucho. Para escribir en GitHub necesitas una
+            cuenta gratuita.</p>
         </details>
         <details>
           <summary>¿Se sigue desarrollando?</summary>
-          <p>La versión 2.0 es la última con funciones nuevas: el proyecto se
+          <p>La versión 2.0.0 es la última con funciones nuevas: el proyecto se
             considera terminado. El código es libre, de modo que cualquiera
             puede estudiarlo, modificarlo o continuarlo.</p>
         </details>
@@ -411,12 +511,23 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>SyntaxTutor <span data-version>2.0.0</span> · Software libre bajo
-        <a href="https://github.com/jose-rZM/SyntaxTutor/blob/main/LICENSE">GPLv3</a> ·
+      <p>SyntaxTutor <span data-version>2.0.0</span> <span class="footer-sep" aria-hidden="true">|</span> Software libre bajo
+        <a href="https://github.com/jose-rZM/SyntaxTutor/blob/main/LICENSE">GPLv3</a> <span class="footer-sep" aria-hidden="true">|</span>
         Creado por <a href="https://github.com/jose-rZM">José R.</a></p>
       <p class="footer-small">Esta página puede utilizar analítica sin cookies para mejorarla. <a href="privacidad.html">Privacidad</a></p>
     </div>
   </footer>
+
+  <dialog class="viewer" aria-labelledby="viewer-caption" data-viewer>
+    <div class="viewer-bar">
+      <p class="viewer-caption" id="viewer-caption" data-viewer-caption></p>
+      <button type="button" class="viewer-btn" aria-pressed="false" data-viewer-size>Tamaño real</button>
+      <button type="button" class="viewer-btn viewer-close" data-viewer-close autofocus>Cerrar</button>
+    </div>
+    <div class="viewer-stage" data-viewer-stage>
+      <img alt="" data-viewer-img>
+    </div>
+  </dialog>
 
   <div class="analytics-debug" data-analytics-debug hidden>
     <p class="analytics-debug-title">Eventos registrados (solo locales)</p>

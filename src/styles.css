@@ -206,6 +206,12 @@ p {
   height: auto;
 }
 
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .nav-list {
   display: flex;
   gap: 4px;
@@ -214,7 +220,8 @@ p {
   padding: 0;
 }
 
-.nav-list a {
+.nav-list a,
+.nav-download {
   display: block;
   padding: 8px 10px;
   color: var(--ink);
@@ -228,24 +235,160 @@ p {
   background: rgba(27, 31, 42, 0.07);
 }
 
-.nav-list .nav-download {
+.site-nav .nav-download {
   background: var(--ink);
   color: #fff;
   padding: 8px 14px;
 }
 
-.nav-list .nav-download:hover {
+.site-nav .nav-download:hover {
   background: #2f3547;
   color: #fff;
 }
 
-/* On small screens only the download link stays in the bar. */
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 550;
+  font-size: 0.97rem;
+  cursor: pointer;
+}
+
+/* GitHub: icon only on wide screens (the label stays for screen readers),
+   icon and text inside the mobile menu. */
+.nav-github a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.nav-github a:hover {
+  color: var(--ink);
+}
+
+.nav-github svg {
+  flex: none;
+}
+
+@media (min-width: 720px) {
+  .nav-github {
+    margin: 0 6px 0 2px;
+  }
+  .nav-github-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Header shortcut: full wording on wide screens, «Descargar» on small ones
+   so logo, «Menú» and the button stay on a single row. Only one label is
+   rendered at a time, so the accessible name always matches the text shown. */
+.nav-download .label-narrow {
+  display: none;
+}
+
 @media (max-width: 719px) {
-  .nav-list li:not(:last-child) {
+  .nav-download .label-wide {
     display: none;
   }
+  .nav-download .label-narrow {
+    display: inline;
+  }
+}
+
+.nav-toggle[hidden] {
+  display: none;
+}
+
+/* Three-line icon; the word «Menú» carries the meaning. */
+.nav-toggle-icon {
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor;
+}
+
+.site-nav.is-open .nav-toggle {
+  background: rgba(27, 31, 42, 0.07);
+}
+
+@media (min-width: 720px) {
+  .nav-toggle {
+    display: none;
+  }
+}
+
+/* Small screens: logo, «Menú» and «Descargar» in one row. The section links
+   open as a panel under the header instead of making the header taller. */
+@media (max-width: 719px) {
   .brand img {
     width: 132px;
+  }
+  .header-inner {
+    position: relative;
+    gap: 8px;
+  }
+  /* Without JavaScript all links stay visible and wrap. */
+  .site-nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .site-nav.is-collapsible .nav-list {
+    display: none;
+  }
+  .site-nav.is-collapsible.is-open .nav-list {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 8px 16px 12px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    box-shadow: 0 12px 24px -16px rgba(27, 31, 42, 0.5);
+  }
+  .site-nav.is-open .nav-list a {
+    padding: 12px 10px;
+  }
+}
+
+/* Keep logo, «Menú» and «Descargar» on one row down to 320 px. */
+@media (max-width: 419px) {
+  .brand img {
+    width: 112px;
+  }
+  .header-inner {
+    gap: 6px;
+  }
+  .nav-toggle {
+    gap: 6px;
+    padding: 8px 10px;
+  }
+  .site-nav .nav-download {
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 359px) {
+  .brand img {
+    width: 100px;
+  }
+  .nav-toggle-icon {
+    display: none;
   }
 }
 
@@ -332,10 +475,76 @@ p {
   box-shadow: 0 1px 2px rgba(27, 31, 42, 0.12), 0 12px 32px -12px rgba(27, 31, 42, 0.35);
 }
 
+/* Screenshots open in the viewer (src/viewer.js). The whole image is the
+   button; the «Ampliar imagen» chip sits under the image, not over it, so it
+   never hides the app's own buttons in the capture. The chip looks like a
+   control (border, fill, magnifier icon) and reacts together with the image,
+   so the affordance does not depend on noticing a text link. */
+.shot-zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: right;
+  cursor: zoom-in;
+  border-radius: var(--radius);
+}
+
+.shot-zoom img {
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.shot-zoom:hover img {
+  box-shadow: 0 0 0 3px var(--teal), 0 16px 36px -12px rgba(27, 31, 42, 0.45);
+}
+
+.shot-zoom-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 6px 14px 6px 10px;
+  border: 1.5px solid var(--teal-ink);
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal-ink);
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.2;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.shot-zoom-hint svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.shot-zoom:hover .shot-zoom-hint,
+.shot-zoom:focus-visible .shot-zoom-hint {
+  background: var(--teal-ink);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot-zoom img,
+  .shot-zoom-hint {
+    transition: none;
+  }
+}
+
 .shot figcaption {
   font-size: 0.9rem;
   color: var(--muted);
   margin-top: 10px;
+}
+
+/* With JavaScript, the «Ampliar imagen» chip already separates image and caption. */
+.shot-zoom + figcaption {
+  margin-top: 2px;
 }
 
 /* ----------------------------------------------------------- Sections */
@@ -348,6 +557,14 @@ p {
   .section {
     padding: 80px 0;
   }
+}
+
+/* Version line under the downloads heading: absolute date, never relative,
+   because the page is static. */
+.dl-release {
+  margin: -6px 0 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
 .section-lead {
@@ -621,7 +838,7 @@ p {
 }
 
 .msg-note .msg-body::before {
-  content: 'Nota de la demostración · ';
+  content: 'Nota de la demostración: ';
   font-weight: 700;
   color: var(--app-text);
 }
@@ -777,6 +994,14 @@ p {
   }
 }
 
+/* Taller-than-wide captures (the CAB tree) would dwarf the text next to
+   them at full column width. */
+.shot-tall {
+  width: 100%;
+  max-width: 440px;
+  justify-self: center;
+}
+
 .feature p {
   color: var(--muted);
 }
@@ -828,6 +1053,9 @@ p {
 .dl-item {
   display: flex;
   flex-direction: column;
+  /* Grid items default to min-width: auto, so a long command in a <pre>
+     would widen the column and the page; with 0 the <pre> scrolls instead. */
+  min-width: 0;
   padding: 20px;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
@@ -863,7 +1091,14 @@ p {
 .dl-req {
   color: var(--muted);
   font-size: 0.95rem;
-  flex-grow: 1;
+}
+
+/* Three columns: reserve two lines for the requirement so the main buttons
+   line up (the Linux one wraps). */
+@media (min-width: 1000px) {
+  .dl-req {
+    min-height: 3.2em;
+  }
 }
 
 .btn-download {
@@ -876,6 +1111,71 @@ p {
 .btn-download:hover {
   background: #2f3547;
   color: #fff;
+}
+
+/* Secondary alternative inside a card (macOS Intel): text and a link, not a
+   second button, so it does not compete with the main download. */
+/* Intel alternative: a second disclosure under «Cómo abrirlo», closed by
+   default so the macOS card is no heavier than the others. */
+.dl-alt {
+  margin-top: 8px;
+}
+
+.dl-alt a {
+  font-weight: 600;
+}
+
+/* Last line of each «Cómo abrirlo»: where to ask when it still fails. */
+.dl-item details .dl-help {
+  margin-top: 10px;
+}
+
+/* «Verificar la descarga»: the full hash, wrapped, so it can be compared by
+   eye; the copy button appears only when the Clipboard API is available. */
+.hash-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.hash-label {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hash {
+  flex: 1 1 100%;
+  order: 2;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  word-break: break-all;
+  padding: 6px 8px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  color: var(--ink);
+}
+
+.btn-copy {
+  margin-left: auto;
+  padding: 3px 10px;
+  border: 1px solid var(--teal-ink);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--teal-ink);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-copy:hover {
+  background: var(--teal-soft);
+}
+
+.btn-copy[hidden] {
+  display: none;
 }
 
 .dl-size {
@@ -909,7 +1209,9 @@ details pre {
   font-size: 0.82rem;
 }
 
+/* Placed before the download cards so it is read before choosing a file. */
 .notice {
+  margin: 20px 0;
   border-left: 4px solid #c98a12;
   background: #fbf3e2;
   padding: 14px 18px;
@@ -964,6 +1266,12 @@ details pre {
   font-size: 1.05rem;
 }
 
+/* Footer separators: decorative, hidden from screen readers. */
+.footer-sep {
+  margin: 0 0.35em;
+  opacity: 0.6;
+}
+
 /* ------------------------------------------------------------ Footer */
 .site-footer {
   border-top: 1px solid var(--rule);
@@ -1013,6 +1321,107 @@ details pre {
 .legal-note {
   color: var(--muted);
   font-size: 0.92rem;
+}
+
+/* ------------------------------------------------- Screenshot viewer */
+.viewer {
+  width: min(1400px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid #0f1116;
+  border-radius: var(--radius);
+  background: var(--app-bg);
+  color: var(--app-text);
+  --focus: var(--dark-focus);
+  overflow: hidden;
+}
+
+.viewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.viewer::backdrop {
+  background: rgba(15, 17, 22, 0.82);
+}
+
+html:has(.viewer[open]) {
+  overflow: hidden;
+}
+
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid #2c3135;
+  background: var(--app-panel);
+}
+
+.viewer-caption {
+  flex: 1;
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--app-text);
+}
+
+.viewer-btn {
+  flex: none;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid #4b5357;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--app-text);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.viewer-btn:hover {
+  background: #30363f;
+}
+
+.viewer-close {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--ink);
+}
+
+.viewer-close:hover {
+  background: #14c3cb;
+}
+
+.viewer-stage {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color-scheme: dark;
+}
+
+.viewer-stage img {
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 96px);
+  width: auto;
+  object-fit: contain;
+}
+
+.viewer.is-real-size .viewer-stage img {
+  max-width: none;
+  max-height: none;
+}
+
+@media (max-width: 599px) {
+  .viewer-bar {
+    flex-wrap: wrap;
+  }
+  .viewer-caption {
+    flex-basis: 100%;
+  }
 }
 
 /* Local analytics panel, only with ?analytics=debug */
