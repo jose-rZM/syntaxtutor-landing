@@ -28,8 +28,8 @@ const OS_NOTES = {
     'demostración o consultar el manual.',
   macos:
     '¿Qué Mac tienes? Abre el menú Apple → Acerca de este Mac. Si aparece un ' +
-    'chip M1 o posterior, utiliza SyntaxTutor 2.0.0. Si aparece Intel, consulta ' +
-    'la alternativa 1.0.4 en la tarjeta de macOS.',
+    'chip M1 o posterior, descarga SyntaxTutor 2.0. Si aparece Intel, usa el ' +
+    'enlace «¿Mac con Intel?» de la tarjeta de macOS.',
 };
 
 function setupDownloads() {
@@ -69,6 +69,7 @@ function setupDemo() {
   const startPanel = root.querySelector('[data-start-panel]');
   const startBtn = root.querySelector('[data-start]');
   startBtn.hidden = false; // hidden in the HTML so that it only appears when the demo can run
+  const helpBtn = root.querySelector('[data-help]');
   const rightEl = root.querySelector('[data-right]');
   const wrongEl = root.querySelector('[data-wrong]');
 
@@ -100,6 +101,12 @@ function setupDemo() {
   function updateCounters() {
     rightEl.textContent = tutor.right;
     wrongEl.textContent = tutor.wrong;
+  }
+
+  // Only offered for the SD question: that is where a wrong answer opens the
+  // guided branch. Later questions already explain the answer on any reply.
+  function updateHelp() {
+    helpBtn.hidden = !tutor || !tutor.canAskForHelp;
   }
 
   function finish() {
@@ -141,6 +148,7 @@ function setupDemo() {
         "en la regla E' → + T E'.",
     );
     addMessage('tutor', tutor.currentQuestion());
+    updateHelp();
     input.value = '';
     // On touch screens focusing would open the keyboard and cover the page;
     // the visitor taps the field when ready to answer.
@@ -151,6 +159,22 @@ function setupDemo() {
   }
 
   startBtn.addEventListener('click', start);
+
+  helpBtn.addEventListener('click', () => {
+    if (!tutor || !tutor.canAskForHelp) return;
+    const explanation = tutor.askForHelp();
+    addMessage('user', 'No lo sé, guíame.');
+    addMessage('tutor', explanation);
+    addMessage('tutor', tutor.currentQuestion());
+    updateHelp();
+    input.value = '';
+    // The button has just been hidden; keep keyboard focus in the demo
+    // (not on touch screens, where it would open the keyboard).
+    if (!window.matchMedia('(pointer: coarse)').matches) {
+      input.focus({ preventScroll: true });
+    }
+    track('demo_help_requested');
+  });
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -181,6 +205,7 @@ function setupDemo() {
     input.value = '';
     if (tutor.done) finish();
     else addMessage('tutor', tutor.currentQuestion());
+    updateHelp();
   });
 }
 

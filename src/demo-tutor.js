@@ -48,10 +48,12 @@ function dupText(p) {
   return p.duplicates.size ? `Has repetido símbolos: ${[...p.duplicates].join(', ')}.\n` : '';
 }
 
+const SD_EXPLANATION =
+  'Para una regla X → Y, sus símbolos directores (SD) indican en qué columnas debe colocarse la producción en la tabla LL(1).\n' +
+  'La fórmula es: SD(X → Y) = CAB(Y) - {ε} ∪ SIG(X) si ε ∈ CAB(Y)';
+
 function feedbackB(p, rule) {
-  const base =
-    'Para una regla X → Y, sus símbolos directores (SD) indican en qué columnas debe colocarse la producción en la tabla LL(1).\n' +
-    'La fórmula es: SD(X → Y) = CAB(Y) - {ε} ∪ SIG(X) si ε ∈ CAB(Y)';
+  const base = SD_EXPLANATION;
   if (!p.text) return 'No has indicado ningún símbolo director.\n' + base;
   if (p.separatorError) return 'Parece que no has separado los símbolos con comas correctamente.\n' + base;
   if (p.set.has('EPSILON')) return 'Has introducido EPSILON, los símbolos directores no pueden contenerlo.\n' + base;
@@ -123,8 +125,20 @@ export function createTutor() {
     get wrong() { return wrong; },
     get done() { return done(); },
     get total() { return RULES.length; },
+    /** True while the guided branch can be opened without answering. */
+    get canAskForHelp() { return !done() && state === 'B'; },
     currentQuestion() {
       return done() ? null : question(state, RULES[ruleIndex]);
+    },
+    /**
+     * Landing-only shortcut: opens the same branch as a wrong SD answer
+     * (B -> B1) without inventing a mistake. It is not counted as wrong, and
+     * it returns the app's SD explanation without any error prefix.
+     */
+    askForHelp() {
+      if (!this.canAskForHelp) throw new Error('help is only available for SD');
+      state = 'B1';
+      return SD_EXPLANATION;
     },
     /** Returns { correct, feedback } where feedback is null when correct. */
     answer(input) {

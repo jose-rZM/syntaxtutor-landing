@@ -925,6 +925,35 @@ p {
   background: #14c3cb;
 }
 
+/* «Ver cómo me guía el tutor»: a quiet secondary action under the input. */
+.chat-form {
+  flex-wrap: wrap;
+}
+
+.help-btn {
+  flex-basis: 100%;
+  align-self: flex-start;
+  padding: 4px 0;
+  border: none;
+  background: none;
+  color: var(--teal);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.help-btn:hover {
+  color: #14c3cb;
+}
+
+.help-btn[hidden] {
+  display: none;
+}
+
 .demo-grammar {
   background: var(--app-panel);
   padding: 16px 18px;
@@ -1102,7 +1131,9 @@ p {
 }
 
 .btn-download {
-  white-space: nowrap;
+  /* The macOS label is longer; let it wrap instead of overflowing the card. */
+  white-space: normal;
+  text-align: left;
   background: var(--ink);
   color: #fff;
   align-self: flex-start;
@@ -1113,16 +1144,30 @@ p {
   color: #fff;
 }
 
-/* Secondary alternative inside a card (macOS Intel): text and a link, not a
-   second button, so it does not compete with the main download. */
-/* Intel alternative: a second disclosure under «Cómo abrirlo», closed by
-   default so the macOS card is no heavier than the others. */
+/* Secondary alternative inside a card (macOS Intel): visible text and a link,
+   not a second button, so it does not compete with the main download. */
 .dl-alt {
-  margin-top: 8px;
+  margin-top: 10px;
+}
+
+.dl-alt p {
+  margin: 0;
 }
 
 .dl-alt a {
   font-weight: 600;
+}
+
+.dl-alt .dl-alt-note {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.dl-verify-alt {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
 }
 
 /* Last line of each «Cómo abrirlo»: where to ask when it still fails. */

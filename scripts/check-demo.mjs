@@ -70,6 +70,22 @@ test('epsilon rule: CAB answer is EPSILON; SD rejects EPSILON', () => {
   assert.equal(t.done, true);
 });
 
+test('asking for help opens the guided branch without a wrong answer', () => {
+  const t = createTutor();
+  assert.equal(t.canAskForHelp, true);
+  const explanation = t.askForHelp();
+  assert.match(explanation, /^Para una regla X → Y, sus símbolos directores/);
+  assert.equal(t.state, 'B1');
+  assert.equal(t.wrong, 0);
+  assert.equal(t.canAskForHelp, false);
+  assert.throws(() => t.askForHelp());
+  t.answer('+'); // B1
+  t.answer('$,)'); // B2
+  t.answer('+'); // B'
+  assert.equal(t.ruleIndex, 1);
+  assert.equal(t.canAskForHelp, true);
+});
+
 test('feedback texts match the app for typical mistakes', () => {
   const t = createTutor();
   let r = t.answer('+ T');

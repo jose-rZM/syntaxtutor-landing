@@ -153,8 +153,8 @@
             minutos.
           </p>
           <p>
-            Si no sabes la respuesta, escribe cualquier cosa: verás qué hace el
-            tutor cuando te equivocas.
+            ¿No sabes la respuesta? Pulsa <strong>Ver cómo me guía el
+            tutor</strong> y te llevará paso a paso, igual que cuando fallas.
           </p>
         </div>
 
@@ -182,6 +182,7 @@
                   aria-describedby="demo-format">
                 <button type="submit" class="send-btn">Enviar</button>
                 <p id="demo-format" class="visually-hidden">Escribe los símbolos separados por comas y pulsa Intro.</p>
+                <button type="button" class="help-btn" data-help hidden>Ver cómo me guía el tutor</button>
               </form>
             </div>
             <aside class="demo-grammar" aria-label="Gramática del ejercicio">
@@ -356,10 +357,20 @@
               <h3>macOS</h3>
               <span class="dl-tag" hidden>Tu sistema</span>
             </div>
-            <p class="dl-req">Mac con Apple Silicon (M1 o posterior)</p>
+            <p class="dl-req">Mac con chip Apple (M1 o posterior)</p>
             <a class="btn btn-download" data-dl="macos" data-track="download_clicked" data-os-target="macos"
               href="https://github.com/jose-rZM/SyntaxTutor/releases/download/v2.0.0/SyntaxTutor-2.0.0-macos-arm64.zip">
-              Descargar .zip <span class="dl-size">(32 MB)</span></a>
+              Descargar 2.0 para Mac con chip Apple <span class="dl-size">(.zip, 32 MB)</span></a>
+            <!-- Visible secondary link, not a disclosure: Intel owners must see
+                 their option before downloading the Apple-chip build. -->
+            <div class="dl-alt">
+              <p class="dl-alt-link">¿Mac con Intel? <a data-dl-legacy data-track="download_clicked" data-os-target="macos_intel"
+                href="https://github.com/jose-rZM/SyntaxTutor/releases/download/v1.0.4/SyntaxTutor-macos-intel.zip">Descargar
+                1.0.4</a> <span class="dl-size">(.zip, 38 MB)</span></p>
+              <p class="dl-alt-note">La 1.0.4 es una versión anterior con los tutores
+                LL(1) y SLR(1). No incluye gramáticas propias, modo examen ni
+                algunas funciones de SyntaxTutor 2.0.</p>
+            </div>
             <details>
               <summary>Cómo abrirlo</summary>
               <p>Descomprime el ZIP y mueve <code>SyntaxTutor.app</code> a
@@ -380,23 +391,12 @@
               <pre><code>shasum -a 256 SyntaxTutor-2.0.0-macos-arm64.zip</code></pre>
               <p>El resultado debe coincidir con este código y con el que muestra
                 la <a href="https://github.com/jose-rZM/SyntaxTutor/releases/tag/v2.0.0">release en GitHub</a>.</p>
-            </details>
-            <!-- Collapsed like «Cómo abrirlo» so the macOS card keeps the same
-                 weight as the others; the OS note points Intel users here. -->
-            <details class="dl-alt">
-              <summary>¿Tienes un Mac con Intel?</summary>
-              <p>Puedes utilizar SyntaxTutor 1.0.4, una versión anterior con los
-                tutores LL(1) y SLR(1). No incluye gramáticas propias, modo examen
-                ni algunas funciones de SyntaxTutor 2.0.</p>
-              <p>Compilada para Intel (x86_64) con GitHub Actions sobre macOS 15
-                Sequoia.</p>
-              <p><a data-dl-legacy data-track="download_clicked" data-os-target="macos_intel"
-                href="https://github.com/jose-rZM/SyntaxTutor/releases/download/v1.0.4/SyntaxTutor-macos-intel.zip">Descargar
-                SyntaxTutor 1.0.4 para Mac Intel</a> <span class="dl-size">· ZIP, 38 MB</span></p>
+              <p class="dl-verify-alt"><strong>Si descargaste la 1.0.4 para Mac con Intel</strong>
+                (compilada para x86_64 sobre macOS 15 Sequoia), su huella es esta:</p>
               <p class="hash-row"><span class="hash-label">SHA-256:</span> <code class="hash" data-hash="macos_intel">7851180ea642ced184e35c654e04539da31cb5dd5d96e16cca4e0cb91e909ff8</code>
-                <button type="button" class="btn-copy" data-copy="macos_intel" aria-label="Copiar el SHA-256 de SyntaxTutor 1.0.4 para Mac Intel" hidden>Copiar</button></p>
-              <p>Compruébalo con <code>shasum -a 256 SyntaxTutor-macos-intel.zip</code>;
-                también aparece en la <a href="https://github.com/jose-rZM/SyntaxTutor/releases/tag/v1.0.4">release 1.0.4</a>.</p>
+                <button type="button" class="btn-copy" data-copy="macos_intel" aria-label="Copiar el SHA-256 de SyntaxTutor 1.0.4 para Mac con Intel" hidden>Copiar</button></p>
+              <pre><code>shasum -a 256 SyntaxTutor-macos-intel.zip</code></pre>
+              <p>También aparece en la <a href="https://github.com/jose-rZM/SyntaxTutor/releases/tag/v1.0.4">release 1.0.4</a>.</p>
             </details>
           </li>
           <li class="dl-item" data-os="linux">
@@ -431,8 +431,9 @@
           </li>
         </ul>
 
-        <p class="dl-more">Versiones anteriores y notas de cada versión:
-          <a href="https://github.com/jose-rZM/SyntaxTutor/releases/latest" data-track="github_clicked" data-location="downloads">releases en GitHub</a>.</p>
+        <p class="dl-more">¿Buscas otra versión? Todas las versiones
+          anteriores, con sus notas, están en el
+          <a href="https://github.com/jose-rZM/SyntaxTutor/releases" data-track="github_clicked" data-location="downloads">historial de versiones en GitHub</a>.</p>
       </div>
     </section>
 

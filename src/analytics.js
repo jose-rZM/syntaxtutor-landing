@@ -7,6 +7,7 @@ const SCHEMA = Object.freeze({
   page_view: [],
   section_viewed: ['section'],
   demo_started: [],
+  demo_help_requested: [],
   demo_completed: ['wrong_answers'],
   download_clicked: ['os', 'detected_os', 'location'],
   download_shortcut_clicked: ['location'],

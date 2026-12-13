@@ -18,7 +18,8 @@ const DL = `${REPO}/releases/download/v${VERSION}`;
 
 export const LINKS = {
   repo: REPO,
-  releases: `${REPO}/releases/latest`,
+  // Full release history (older versions included), not just the latest.
+  releases: `${REPO}/releases`,
   manualEs: `${DL}/SyntaxTutor-Manual-ES.pdf`,
   manualEn: `${DL}/SyntaxTutor-Manual-EN.pdf`,
   devDocs: 'https://jose-rzm.github.io/SyntaxTutor/',
