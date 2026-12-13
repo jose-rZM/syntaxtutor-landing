@@ -149,12 +149,7 @@
             Es una <strong>demostración simplificada</strong>, no la
             aplicación. Reproduce dos preguntas de un ejercicio LL(1) con una
             gramática fija; las preguntas, las respuestas correctas y los
-            mensajes son los de SyntaxTutor&nbsp;2.0.0. Se completa en uno o dos
-            minutos.
-          </p>
-          <p>
-            ¿No sabes la respuesta? Pulsa <strong>Ver cómo me guía el
-            tutor</strong> y te llevará paso a paso, igual que cuando fallas.
+            mensajes son los de SyntaxTutor&nbsp;2.0.0.
           </p>
         </div>
 
@@ -168,7 +163,17 @@
             <div class="demo-chat">
               <ol class="chat-log" data-log tabindex="0" role="log" aria-live="polite" aria-label="Conversación con el tutor"></ol>
               <div class="demo-start" data-start-panel>
+                <!-- Hidden without JavaScript, like the button: it promises
+                     something only the script can deliver. -->
+                <div class="demo-start-copy" data-start-copy hidden>
+                  <p class="demo-start-lead">Prueba dos preguntas de LL(1), sin instalar
+                    nada (1–2&nbsp;min).</p>
+                  <p>Si ya has visto lo básico de LL(1) en clase, te servirá para
+                    ver cómo corrige el tutor.</p>
+                </div>
                 <button type="button" class="btn btn-primary" data-start hidden>Empezar la demostración</button>
+                <p class="demo-start-help" data-start-copy hidden>Cuando empieces, si no
+                  sabes una respuesta, podrás pedir al tutor que te guíe.</p>
                 <noscript>
                   <p class="demo-noscript">La demostración necesita JavaScript, que está desactivado en este
                     navegador. El funcionamiento del tutor LL(1) se explica en el
@@ -370,6 +375,9 @@
               <p class="dl-alt-note">La 1.0.4 es una versión anterior con los tutores
                 LL(1) y SLR(1). No incluye gramáticas propias, modo examen ni
                 algunas funciones de SyntaxTutor 2.0.</p>
+              <p class="dl-chip-help">¿No sabes cuál tienes? Abre el menú Apple →
+                <em>Acerca de este Mac</em> y mira si aparece un chip Apple (M1,
+                M2…) o un procesador Intel.</p>
             </div>
             <details>
               <summary>Cómo abrirlo</summary>

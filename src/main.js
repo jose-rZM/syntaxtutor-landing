@@ -26,10 +26,6 @@ const OS_NOTES = {
     'Parece que estás en un móvil o una tableta. SyntaxTutor solo funciona en ' +
     'ordenadores con Windows, macOS o Linux. Desde aquí puedes probar la ' +
     'demostración o consultar el manual.',
-  macos:
-    '¿Qué Mac tienes? Abre el menú Apple → Acerca de este Mac. Si aparece un ' +
-    'chip M1 o posterior, descarga SyntaxTutor 2.0. Si aparece Intel, usa el ' +
-    'enlace «¿Mac con Intel?» de la tarjeta de macOS.',
 };
 
 function setupDownloads() {
@@ -68,7 +64,11 @@ function setupDemo() {
   const input = form.querySelector('input');
   const startPanel = root.querySelector('[data-start-panel]');
   const startBtn = root.querySelector('[data-start]');
-  startBtn.hidden = false; // hidden in the HTML so that it only appears when the demo can run
+  // Hidden in the HTML so that they only appear when the demo can run.
+  startBtn.hidden = false;
+  root.querySelectorAll('[data-start-copy]').forEach((el) => {
+    el.hidden = false;
+  });
   const helpBtn = root.querySelector('[data-help]');
   const rightEl = root.querySelector('[data-right]');
   const wrongEl = root.querySelector('[data-wrong]');
@@ -113,8 +113,9 @@ function setupDemo() {
     form.hidden = true;
     addMessage(
       'note',
-      'Fin de la demostración. En la aplicación, el ejercicio seguiría con las ' +
-        'reglas de T y terminaría con la tabla LL(1).',
+      'Fin de la demostración. Has probado cómo corrige el tutor en LL(1). En ' +
+        'la aplicación puedes practicar con tus propias gramáticas, completar ' +
+        'la tabla y probar SLR(1).',
     );
     const actions = document.createElement('li');
     actions.className = 'msg msg-actions';
@@ -127,7 +128,13 @@ function setupDemo() {
     dl.className = 'btn btn-primary btn-small';
     dl.href = '#descargar';
     dl.textContent = 'Ir a las descargas';
-    actions.append(again, dl);
+    // Quiet third way out: learn more without choosing between downloading
+    // and repeating.
+    const more = document.createElement('a');
+    more.className = 'msg-link';
+    more.href = '#funciones';
+    more.textContent = 'Ver qué incluye';
+    actions.append(again, dl, more);
     log.append(actions);
     scrollLog();
     again.focus({ preventScroll: true });

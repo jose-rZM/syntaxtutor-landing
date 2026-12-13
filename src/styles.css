@@ -846,8 +846,24 @@ p {
 .msg-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
   max-width: 100%;
+}
+
+.msg-link {
+  color: var(--teal);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.msg-link:hover {
+  color: #14c3cb;
+}
+
+.dl-alt .dl-chip-help {
+  margin-top: 8px;
+  font-size: 0.9rem;
 }
 
 .demo-section .btn-secondary {
@@ -868,8 +884,36 @@ p {
 .demo-start {
   display: grid;
   place-items: center;
+  align-content: center;
+  gap: 14px;
   min-height: 200px;
   padding: 24px;
+}
+
+.demo-start-copy,
+.demo-start-help {
+  max-width: 46ch;
+  text-align: center;
+  color: var(--app-text);
+}
+
+.demo-start-copy p {
+  margin: 0 0 6px;
+}
+
+.demo-start-lead {
+  font-weight: 700;
+}
+
+.demo-start-help {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.demo-start-copy[hidden],
+.demo-start-help[hidden] {
+  display: none;
 }
 
 .demo-noscript {
